@@ -305,11 +305,11 @@
     let sx = null;
     slider.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
     slider.addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); restart(); } sx = null; }, { passive: true });
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    slider.addEventListener('focusin', () => clearInterval(timer));
-    const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => { if (!document.hidden) go(cur + 1); }, 6000); };
-    slider.addEventListener('pointerenter', () => clearInterval(timer));
-    slider.addEventListener('pointerleave', restart);
+    // автопрокрутка: всегда, каждые 5 с; ручное переключение просто сбрасывает отсчёт.
+    // Пауза только пока внутри слайдера фокус с клавиатуры (чтобы кнопка не уехала из-под Tab).
+    const restart = () => { clearInterval(timer); timer = setInterval(() => { if (!document.hidden) go(cur + 1); }, 5000); };
+    slider.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) clearInterval(timer); });
+    slider.addEventListener('focusout', (e) => { if (!slider.contains(e.relatedTarget)) restart(); });
     restart();
   }
 
