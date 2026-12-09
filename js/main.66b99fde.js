@@ -10,6 +10,14 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* приватный режим */ } },
   };
   const goal = (name, params) => { try { if (window.ym && window.YM_ID) window.ym(window.YM_ID, 'reachGoal', name, params); } catch { /* */ } };
+  // Совместимость со старым сайтом на Тильде: она отмечала заявку в Метрике виртуальным
+  // просмотром /tilda/form<ID>/submitted/. Цели Метрики/Директа, настроенные по этому адресу,
+  // продолжат засчитываться. «Заказать звонок» → форма «Обратный звонок», остальные → основная форма заявки.
+  const TILDA_FORM = { callback: 'form2148509801' };
+  const tildaHit = (formId) => {
+    const id = TILDA_FORM[formId] || 'form2138853581';
+    try { if (window.ym && window.YM_ID) window.ym(window.YM_ID, 'hit', `/tilda/${id}/submitted/`, { title: `Send data from form ${id}` }); } catch { /* */ }
+  };
 
   /* ---------------- меню ---------------- */
   const megaBtn = $('[data-mega-btn]');
@@ -165,6 +173,7 @@
         form.reset();
         stamp();
         goal('form_submit', { form: form.dataset.form });
+        tildaHit(form.dataset.form);
       } else {
         status.className = 'form-status bad';
         status.textContent = j.message || 'Не удалось отправить. Попробуйте ещё раз.';
