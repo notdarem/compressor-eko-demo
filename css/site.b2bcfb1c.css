@@ -132,6 +132,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.3em; }
 .slide.is-on { opacity: 1; visibility: visible; transition: opacity .8s ease; z-index: 1; }
 .slide-img, .slide-img img { display: block; width: 100%; aspect-ratio: 2 / 1; max-height: 620px; object-fit: cover; }
 .slide::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .45); transition: background-color .3s; }
+.slide:hover, .slide:focus-visible { color: #fff; }
 .slide:hover::after { background: rgba(0, 0, 0, .35); }
 .slide-title { position: absolute; z-index: 1; left: clamp(18px, 3.5vw, 60px); right: 18px; bottom: clamp(48px, 8vw, 150px); font: 700 clamp(20px, 2.6vw, 42px)/1.2 var(--f-head); text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
 .slider-dots { position: absolute; z-index: 2; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 4px; }
